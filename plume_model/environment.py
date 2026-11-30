@@ -26,7 +26,7 @@ class Environment:
     The environment the plume rises through, on its own ascending height grid.
     Can be constructed using either openmeteo NWP or radiosounding profiles.
     """
-    def __init__(self, z, T, Td, p, u=None, v=None, elevation=None):
+    def __init__(self, z, T, Td, p, u=None, v=None, elevation=None, coordinates=None, timestep=None):
         self.z = np.asarray(z, dtype=float)
         self.T = np.asarray(T, dtype=float)
         self.Td = np.asarray(Td, dtype=float)
@@ -43,6 +43,13 @@ class Environment:
 
         if elevation:
             self.z_msl = self.z + elevation
+
+        if coordinates:
+            self.lat = coordinates[0]
+            self.lon = coordinates[1]
+
+        if timestep:
+            self.timestep = timestep
 
 
 def environment_from_theta(z, theta, qt, p, u=None, v=None):
@@ -65,6 +72,8 @@ def environment_from_nwp(lat,lon,timestep,model="ICON"):
     "ICONEU"   --> EU         , 7 km resolution  , 5 day forecast
     "ICOND2"   --> central-EU , 2 km resolution  , 2 day forecast
     "AROME"    --> NW-EU      , 2.5 km resolution, 2 day forecast
+
+    TODO: Add available surface values for temperature, humidity and wind.
     """
     if check_forecast_horizon(timestep,model):
         print("ERROR: The selected date and time are too far into the future, please select another model or a sooner timestep.")
@@ -137,7 +146,8 @@ def environment_from_nwp(lat,lon,timestep,model="ICON"):
 
     env = Environment(z_agl,T,Td,p,
                       data["wind_u_component"], data["wind_v_component"],
-                      elevation = elev)
+                      elevation = elev, coordinates=(response.Latitude(),response.Longitude()),
+                      timestep=timestep)
     return env
 
 

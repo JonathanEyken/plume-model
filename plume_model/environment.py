@@ -24,9 +24,9 @@ from .thermo import Rd, dewpoint, exner, esat, qsat, virtual_temp, q_from_e_p
 class Environment:
     """
     The environment the plume rises through, on its own ascending height grid.
-    Can be constructed using either openmeteo NWP or radiosounding profiles.
+    Can be constructed using either openmeteo NWP, radiosounding profiles (TODO) or by providing the environmental variables directly.
     """
-    def __init__(self, z, T, Td, p, u=None, v=None, elevation=None, coordinates=None, timestep=None):
+    def __init__(self, z, T, Td, p, u=None, v=None, elevation=0, coordinates=(0,0), timestep="0000-00-00T00:00"):
         self.z = np.asarray(z, dtype=float)
         self.T = np.asarray(T, dtype=float)
         self.Td = np.asarray(Td, dtype=float)
@@ -41,15 +41,10 @@ class Environment:
         self.rho = self.p / (Rd * self.exner * self.thetav)
         self.z_top = float(self.z[-1])
 
-        if elevation:
-            self.z_msl = self.z + elevation
-
-        if coordinates:
-            self.lat = coordinates[0]
-            self.lon = coordinates[1]
-
-        if timestep:
-            self.timestep = timestep
+        self.z_msl = self.z + elevation
+        self.lat = coordinates[0]
+        self.lon = coordinates[1]
+        self.timestep = timestep
 
 
 def environment_from_theta(z, theta, qt, p, u=None, v=None):

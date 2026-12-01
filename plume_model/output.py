@@ -29,7 +29,8 @@ class Output:
     - The runs share the same environment data within each timestep.
     Area and intensity can be varied.
 
-    Each timestep needs a separate instance of the Output class. To concatenate multiple outputs, use: NOTE
+    Each timestep needs a separate instance of the Output class. To concatenate multiple outputs, use: Output.join_outputs(other_output)
+    TODO: make sure that the output class can work with non-nwp environment data as well.
     """
     def __init__(self, env, name, h0=H0_PLUME, dz=DZ_PLUME):
         """Stores environmental profiles and basic metadata. Initializes the pandas dataframe."""

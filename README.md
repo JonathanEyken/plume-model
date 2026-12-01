@@ -83,3 +83,49 @@ that repo. It is local and optional: it needs `node` and `wildfire-meteo-dmt`, f
 ```bash
 WILDFIRE_METEO_DMT=/path/to/wildfire-meteo-dmt python analyses/crosscheck/crosscheck_js.py
 ```
+
+## Saving the model output to CSV:
+After running the plume model, the output can be saved to a CSV file. First initialize an `Environment` and `Plume` and
+run the model as described above. Now create an instance of the output class `output.Output(env, name)`, where `env` is the environment
+used to run the plume model and `name` is a string you can use to label the output (e.g. the location or name of the fire case). 
+The output now contains the environmental profiles. To also add the plume profiles, use `Output.add_plumedata(Plume)`.
+Multiple plume model runs with different fire dimensions and intensities can be added by repeating `Output.add_plumedata(Plume)`. 
+
+Each set of environmental data, meaning each unique location and timestep, needs to be stored in its own `Output` object. 
+To add multiple outputs to the same file, use `Output1.join_outputs(Output2)`. This will concatenate the rows of Output2 below Output1. 
+
+Save the output to a csv file with `Output.save("path/filename.csv")`.
+
+
+### The variables stored in the output CSV:
+The suffix `_env` denotes values of that variable in the environment and `_plu` inside the plume.
+|Variable   |Description|Unit|
+|-----------|-----------|----|
+|UTC        | Date and time UTC| - |
+|lat        | Latitude| decimal degrees|
+|lon        | Longitude| decimal degrees|
+|name       | Name label | - |
+|z_agl      | Height above ground level | m |
+|z_msl      | Height above sea level | m |
+|p          | Air pressure | Pa |
+|rho        | Air density | kg m $^{-3}$|
+|T          | Temperature  | K |
+|theta      | Potential temperature | K |
+|thetal     | Liquid water potential temperature | K |
+|thetav     | Virtual potential temperature | K |
+|Td         | Dew point temperature | K |
+|qt         | Total water specific humidity  | kg kg $^{-1}$|
+|ql         | liquid water specific humidity | kg kg $^{-1}$|
+|qi         | ice specific humidity          | kg kg $^{-1}$|
+|u          | Zonal wind | m s $^{-1}$|
+|v          | Meridional wind | m s $^{-1}$|
+|H          | Fire surface sensible heat flux | W m $^{-2}$|
+|LE         | Fire surface latent heat flux   | W m $^{-2}$|
+|firearea   | Surface area of the fire    | m $^{2}$|
+|frontdepth | Depth of the fire fronth    | m |
+|buoy       | Buoyancy of the plume | m s $^{-2}$|
+|A          | Area of the plume | m $^{2}$|
+|E          | Entrainment of air into the plume | kg m $^{-1}$ s $^{-1}$|
+|D          | Detrainment of air from the plume | kg m $^{-1}$ s $^{-1}$|
+|M          | Vertical mass transport of air by the plume | kg s $^{-1}$|
+|w          | Vertical velocity inside the plume | m s $^{-1}$|

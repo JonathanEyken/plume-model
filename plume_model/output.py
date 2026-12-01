@@ -80,7 +80,7 @@ class Output:
 
 
     def add_plumedata(self, plu):
-        """Add a plume model run to the output dataframe"""
+        """Add a plume model run to the output dataframe. Make sure to ascend the plume first using Plume.ascend()."""
         # First check if the z arrays match:
         if not np.array_equal(plu.z,self.df.loc[:len(plu.z)-1,"z_agl"]):
             print("ERROR in add_plumedata: z arrays do not match. Please make sure that the plume and output file are initialised from the same environmental data")
@@ -123,7 +123,23 @@ class Output:
             self.df = self.df.iloc[:i_nan,:]
 
 
-    def save(self,path):
+    def join_outputs(self,other_output):
+        """
+        Join two output files sharing the same columns. Outputs should contain the same amount of runs.
+        Used to join two outputs with different timesteps.
+        """
+        if not self.df.columns.equals(other_output.df.columns):
+            print("Output.join_outputs: The two outputs do not share the same columns.")
+            return 0
+
+        self.df = pd.concat([self.df,other_output.df],ignore_index=True)
+        return self.df
+
+
+    def save(self,path,fillnans=True):
+        """Save the output to a csv file."""
+        if fillnans:
+            self.df = self.df.fillna(0)
         self.df.to_csv(path,sep=";",index=False)
     
 def pad_nans(array, ktot_req):
@@ -138,5 +154,5 @@ def pad_nans(array, ktot_req):
 def find_idx_firstnan(array):
     for i in range(len(array)):
         if np.isnan(array[i]):
-            return(i)
-    return(i+1)
+            return i
+    return i+1

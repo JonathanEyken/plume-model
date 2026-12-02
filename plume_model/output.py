@@ -30,7 +30,7 @@ class Output:
     Area and intensity can be varied.
 
     Each timestep needs a separate instance of the Output class. To concatenate multiple outputs, use: Output.join_outputs(other_output)
-    TODO: make sure that the output class can work with non-nwp environment data as well.
+    TODO: Add a check to make sure the plume contains the same environment as the output file.
     """
     def __init__(self, env, name, h0=H0_PLUME, dz=DZ_PLUME):
         """Stores environmental profiles and basic metadata. Initializes the pandas dataframe."""

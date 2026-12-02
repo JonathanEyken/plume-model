@@ -88,8 +88,10 @@ WILDFIRE_METEO_DMT=/path/to/wildfire-meteo-dmt python analyses/crosscheck/crossc
 After running the plume model, the output can be saved to a CSV file. First initialize an `Environment` and `Plume` and
 run the model as described above. Now create an instance of the output class `output.Output(env, name)`, where `env` is the environment
 used to run the plume model and `name` is a string you can use to label the output (e.g. the location or name of the fire case). 
-The output now contains the environmental profiles. To also add the plume profiles, use `Output.add_plumedata(Plume)`.
-Multiple plume model runs with different fire dimensions and intensities can be added by repeating `Output.add_plumedata(Plume)`. 
+The output now contains the environmental profiles. 
+
+To add the plume profiles, use `Output.add_plumedata(Plume)`.
+Multiple plume model runs with different fire areas and intensities can be added by repeating `Output.add_plumedata(Plume)`. 
 
 Each set of environmental data, meaning each unique location and timestep, needs to be stored in its own `Output` object. 
 To add multiple outputs to the same file, use `Output1.join_outputs(Output2)`. This will concatenate the rows of Output2 below Output1. 

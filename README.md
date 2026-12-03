@@ -131,3 +131,4 @@ The suffix `_env` denotes values of that variable in the environment and `_plu` 
 |D          | Detrainment of air from the plume | kg m $^{-1}$ s $^{-1}$|
 |M          | Vertical mass transport of air by the plume | kg s $^{-1}$|
 |w          | Vertical velocity inside the plume | m s $^{-1}$|
+|t_ascend   | Time for a parcel to ascend from h0 to z | s |

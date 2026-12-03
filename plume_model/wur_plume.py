@@ -151,7 +151,7 @@ class Plume:
         self.z = self.h0 + np.arange(n, dtype=float) * dz
         for name in ("thetal", "qt", "ql", "qi", "thetav", "T", "Tv", "Td", "area", "w",
                      "mass_flux", "entrainment_flux", "detrainment_flux", "eps", "delta",
-                     "buoy", "u", "v", "x", "y", "dw2dz_buoy", "dw2dz_drag"):
+                     "buoy", "u", "v", "x", "y", "dw2dz_buoy", "dw2dz_drag","t_ascend"):
             setattr(self, name, np.zeros(n))
         self.saturated = np.zeros(n, dtype=bool)
         z = self.z
@@ -182,6 +182,7 @@ class Plume:
         self.detrainment_flux[0] = self.delta[0] * self.mass_flux[0]
         self.dw2dz_buoy[0] = 2 * self.a_w * self.buoy[0]
         self.dw2dz_drag[0] = -2 * self.b_w * self.eps[0] * w0 ** 2
+        self.t_ascend[0] = 0 # start counting the time at h0, since h0/w0 ~ 10 seconds which is too long
 
         # Iterate until plume top, or until w < W_EPS, or until mass flux <= 0
         i = 1
@@ -277,6 +278,8 @@ class Plume:
         self.w[i] = np.sqrt(max(0.0, w2)) if alive else 0.0
 
         self.area[i] = M[i] / (self.rho_env[i] * self.w[i]) if self.w[i] > W_EPS else np.nan
+
+        self.t_ascend[i] = self.t_ascend[j] +  dz*2/(self.w[i] + self.w[j])
 
     def _finish(self, n_keep):
         # Cut every profile down to the part that was actually integrated.

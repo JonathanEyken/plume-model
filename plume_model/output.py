@@ -92,7 +92,7 @@ class Output:
 
         vars_array = {"T_plu":plu.T, "thetav_plu":plu.thetav, "thetal_plu":plu.thetal, "buoy_plu":plu.buoy,
                       "Td_plu":plu.Td, "qt_plu":plu.qt, "ql_plu":plu.ql, "qi_plu":plu.qi,
-                      "A":plu.area,"E":plu.entrainment_flux,"D":plu.detrainment_flux,"M":plu.mass_flux,"w":plu.w,}
+                      "A":plu.area,"E":plu.entrainment_flux,"D":plu.detrainment_flux,"M":plu.mass_flux,"w":plu.w,"t_ascend":plu.t_ascend,}
         
         i = len(self.df.columns)
         for var in vars_float:

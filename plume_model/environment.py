@@ -26,7 +26,7 @@ class Environment:
     The environment the plume rises through, on its own ascending height grid.
     Can be constructed using either openmeteo NWP, radiosounding profiles (TODO) or by providing the environmental variables directly.
     """
-    def __init__(self, z, T, Td, p, u=None, v=None, elevation=0, coordinates=(0,0), timestep="0000-00-00T00:00"):
+    def __init__(self, z, T, Td, p, u=None, v=None, elevation=0, coordinates=(0,0), timestep="0000-00-00T00:00",model=None):
         self.z = np.asarray(z, dtype=float)
         self.T = np.asarray(T, dtype=float)
         self.Td = np.asarray(Td, dtype=float)
@@ -45,6 +45,7 @@ class Environment:
         self.lat = coordinates[0]
         self.lon = coordinates[1]
         self.timestep = timestep
+        self.model = model
 
 
 def environment_from_theta(z, theta, qt, p, u=None, v=None):
@@ -145,7 +146,7 @@ def environment_from_nwp(lat,lon,timestep,model="ICON",include_surface_values=Tr
     env = Environment(z_agl,T,Td,p,
                       data["wind_u_component"], data["wind_v_component"],
                       elevation = elev, coordinates=(response.Latitude(),response.Longitude()),
-                      timestep=timestep)
+                      timestep=timestep,model=model)
 
     if include_surface_values:
         surfacedata = load_surface_values(params, url, model=model)
@@ -272,7 +273,8 @@ def add_surface_values_to_environment(env, surfacedata):
 
     # Initialize a new environment including the surface values:
     env_combined = Environment(z_combined, T_combined, Td_combined, p_combined, u_combined, v_combined,
-                               elevation=env.z_msl[0]-env.z[0], coordinates=(env.lat, env.lon), timestep=env.timestep)
+                               elevation=env.z_msl[0]-env.z[0], coordinates=(env.lat, env.lon), 
+                               timestep=env.timestep,model=env.model)
     return env_combined
 
 

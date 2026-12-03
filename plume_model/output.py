@@ -45,6 +45,7 @@ class Output:
             "lat":float,
             "lon":float,
             "name":str,
+            "model":str,
             "z_agl":float,
             "z_msl":float,
             "p":float,
@@ -74,10 +75,11 @@ class Output:
         self.df.loc[:,"v_env"]      = np.interp(self.z_agl, env.z, env.v)
 
         # Store metadata
-        self.df.loc[:,"UTC"]  = env.timestep.replace(":","").replace("T","_").replace("-","")
-        self.df.loc[:,"name"] = name
-        self.df.loc[:,"lat"]  = env.lat
-        self.df.loc[:,"lon"]  = env.lon
+        self.df.loc[:,"UTC"]   = env.timestep.replace(":","").replace("T","_").replace("-","")
+        self.df.loc[:,"name"]  = name
+        self.df.loc[:,"lat"]   = env.lat
+        self.df.loc[:,"lon"]   = env.lon
+        self.df.loc[:,"model"] = env.model
 
 
     def add_plumedata(self, plu):

@@ -107,6 +107,7 @@ The suffix `_env` denotes values of that variable in the environment and `_plu` 
 |lat        | Latitude| decimal degrees|
 |lon        | Longitude| decimal degrees|
 |name       | Name label | - |
+|model      | Name of the weather model used for the environmental data | - |
 |z_agl      | Height above ground level | m |
 |z_msl      | Height above sea level | m |
 |p          | Air pressure | Pa |
